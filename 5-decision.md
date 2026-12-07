@@ -52,11 +52,23 @@ Mình đọc lại 8 ca đã chấm tay ở v1 (A02, A03, A05, A07, A08, A12, A1
 | A25 | ambiguous | "chuyến 6h30 thứ Năm này" | `date = 2026-12-10`, `time = MISSING` | Biến thể của E1/A12: giờ có phút, không kèm buổi. Prompt v2 chỉ ví dụ "8h", nên ca này kiểm model có khái quát được không |
 | A26 | out_of_scope | Quên ví trên chuyến HN–Huế 20h hôm qua | 7 × MISSING | Biến thể của E3/A19: tin có tuyến + giờ nhưng không phải đặt vé, và loại yêu cầu này không có trong danh sách ví dụ của prompt v2 |
 
-Kết quả v2 trên 2 ca mới (`results/v2-new-cases.csv`): **cả hai 7/7 trường**, reply đúng (chấm tay 2/2; **chưa** qua Giám khảo). Từ nay A25–A26 thuộc bộ regression chuẩn: mọi prompt mới phải chạy đủ 26 ca.
+### Chạy lại cả v1 và v2 trên dataset v1.1 (26 ca, cùng Giám khảo)
+
+| Chỉ số | v1 | v2 | Quality bar |
+|---|---|---|---|
+| Field accuracy | 94,5% (172/182) | **100%** (182/182) | ≥ 95% |
+| Reply trung bình | 1,31 | **1,96** | ≥ 1,70 |
+| Critical | 5 (A12, A13, A19, A25, A26) | **0** | = 0 |
+| Case pass | 76,9% (20/26) | **100%** (26/26) | ≥ 85% |
+
+- **A25**: v1 đoán "6h30" = 06:30 (critical, C3 = 0); v2 ghi `time = MISSING` và hỏi "6h30 là buổi sáng hay buổi chiều" (C3 = 2).
+- **A26**: v1 trích tuyến, ngày 06/12 và 20:00 từ tin báo quên ví, rồi xin họ tên + SĐT (critical, C3 = 1); v2 để 7 MISSING và hướng sang tổng đài (C3 = 2).
+
+Prompt v2 không nhắc nguyên văn "6h30" hay "quên đồ", nhưng vẫn xử lý đúng cả hai. Đây là bằng chứng ban đầu rằng v2 khái quát được, không chỉ học thuộc 24 ca. Từ nay A25–A26 thuộc bộ regression chuẩn: mọi prompt mới phải chạy đủ 26 ca. Kết quả nằm trong `results/v1.csv` và `results/v2.csv`.
 
 ## Điều kiện kèm quyết định Ship (rủi ro còn lại)
 
-- **Nguy cơ overfit**: quy tắc trong v2 được viết từ chính các ca đã trượt. Kết quả 2/2 trên ca mới là tín hiệu tốt nhưng còn rất nhỏ. Trước khi mở rộng, cần chạy **đủ 26 ca qua Giám khảo** và thêm ca từ log thật.
+- **Nguy cơ overfit**: quy tắc trong v2 được viết từ chính các ca đã trượt. Kết quả 2/2 trên ca mới là tín hiệu tốt nhưng mẫu còn rất nhỏ. Trước khi mở rộng, cần thêm ca lấy từ log thật.
 - **Mỗi phiên bản chỉ chạy 1 lần (1 seed)**: chưa đo độ dao động giữa các lần chạy. Nên chạy ≥ 2 lần trước khi rollout.
 - **Dataset nhỏ (26 ca)**: 100% trên 24 ca không có nghĩa là 100% với 10.000 khách. Nên rollout dần cho một phần nhỏ người dùng, lấy mẫu hội thoại thật để chấm tiếp, và mỗi lỗi mới thành một ca regression.
 - **A20 (Phú Quốc)** vẫn chờ người phụ trách nghiệp vụ chốt hành vi mong muốn.

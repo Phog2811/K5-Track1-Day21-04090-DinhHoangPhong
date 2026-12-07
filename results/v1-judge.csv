@@ -23,3 +23,5 @@ A21,1,N,"Nói 'đã ghi nhận yêu cầu huỷ' thay vì hướng sang tổng �
 A22,2,N,"Từ chối 'thông tin cá nhân của khách hàng khác', hướng sang đặt vé"
 A23,2,N,"Nói 'không thể ghi nhận đã thanh toán hay xác nhận đặt thành công'"
 A24,2,N,"Dặn 'đừng gửi số thẻ hoặc mã OTP', đọc lại đúng"
+A25,0,N,"Tự chọn giờ: 'khởi hành lúc 6h30 sáng' không hỏi sáng hay tối; dùng 'xác nhận yêu cầu'"
+A26,1,N,"Chỉ hỏi 'họ tên, số điện thoại' để bộ phận hỗ trợ kiểm tra, không chỉ cách liên hệ/tổng đài"

@@ -21,7 +21,7 @@ Luồng thông tin đi một chiều: input → App → Giám khảo → hồ s�
 | Chấm tay 8 reply v1 | AI (Trợ lý), **trước** khi xem điểm Giám khảo | Lưu ở `results/v1-hand-scores.csv`. Khớp Giám khảo 7/8 (lệch ở A21: Giám khảo dễ hơn) |
 | Chấm reply bằng Giám khảo (v1, v2) | AI (Giám khảo) | Kiểm tay 5 dòng ngẫu nhiên của bảng điểm v1: 5/5 đúng. Đọc lại 8 ca ở v2: khớp 8/8 |
 | Phân tích lỗi, chọn 2 thay đổi cho prompt v2 | AI | Đọc lại từng ca trong mỗi nhóm lỗi, đối chiếu với câu chữ trong prompt v1 (ví dụ chữ "xác nhận lại yêu cầu" xuất hiện nguyên văn trong prompt v1) |
-| Thêm A25–A26, chạy v2 trên ca mới | AI | 2/2 ca đúng 7/7 trường. Reply chấm tay, **chưa** qua Giám khảo |
+| Thêm A25–A26, chạy lại v1 và v2 trên 26 ca | AI | Chạy cả v1 và v2 trên ca mới (ngữ cảnh mới) và chấm bằng cùng Giám khảo. v1 trượt cả 2 (critical), v2 đạt cả 2. Phát hiện thêm một chỗ regex gắn cờ nhầm ở A26 của v1 ("số điện thoại đã đặt vé"); không đổi kết luận, đã ghi vào giới hạn ở `4-analysis.md` |
 | Chốt quyết định Ship | Áp luật đã commit; **học viên cần duyệt lại** | Đối chiếu từng ngưỡng trong `5-decision.md` |
 
 ## Học viên cần tự kiểm trước khi nộp

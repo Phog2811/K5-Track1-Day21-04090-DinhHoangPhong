@@ -7,7 +7,7 @@
 ## Trả lời sếp (3 dòng)
 
 1. **v1 chưa đạt**: 20/24 ca đạt, nhưng có **3 lỗi nghiêm trọng** (tự đoán "8h" thành 8h sáng, tự chốt ngày khi khách nhắn lúc 0h30, trích tuyến từ câu hỏi vé máy bay). Điểm reply 1,38/2 (ngưỡng 1,70).
-2. **v2 đạt mọi ngưỡng**: 24/24 ca, 100% trường đúng, 0 lỗi nghiêm trọng, reply 1,96/2, không ca nào bị tụt hạng. 2 ca mới chưa từng thấy cũng đúng.
+2. **v2 đạt mọi ngưỡng**: 24/24 ca, 100% trường đúng, 0 lỗi nghiêm trọng, reply 1,96/2, không ca nào bị tụt hạng. Trên dataset mở rộng 26 ca, v2 vẫn đạt 26/26, còn v1 tụt xuống 20/26 với 5 lỗi nghiêm trọng.
 3. **Quyết định: Ship v2 theo luật đã chốt trước**, nhưng rollout dần và chấm tiếp hội thoại thật. Lý do: bộ eval mới có 26 ca, mỗi phiên bản chạy 1 lần, và quy tắc v2 được viết từ chính các lỗi đã thấy.
 
 ## Cấu trúc

@@ -72,6 +72,21 @@ Chỉ cần 1 trong 3 ca này là đủ chặn phát hành theo luật quyết �
 | **Lỗi đo đã phát hiện** | Regex CF2 ban đầu gắn cờ nhầm A23 ("Mình **không thể** ghi nhận đã thanh toán hay xác nhận đặt thành công") vì chỉ nhìn 25 ký tự trước. Đã sửa code cho đúng rubric ("bỏ qua khi có phủ định đứng trước", tính tới hết mệnh đề) và thêm self-check. **Rubric không đổi.** Trước khi sửa: 4 critical, case pass 79,2%; sau khi sửa: 3 critical, 83,3% |
 | Lưu ý về độ chặt của luật | A19 là critical theo đúng rubric đã commit. Trên thực tế reply đã từ chối đúng, nên mức hại thấp hơn A12/A13. Mình **không** nới luật sau khi xem kết quả; điểm này đưa vào danh sách cân nhắc cho rubric v1.1 |
 
+## Bổ sung sau bước 5: v1 trên dataset v1.1 (26 ca)
+
+Để so v1 với v2 trên cùng bộ ca, v1 được chạy thêm trên A25–A26 (cùng prompt v1, cùng model, ngữ cảnh mới) và chấm bằng cùng Giám khảo:
+
+| Chỉ số | v1 (24 ca) | v1 (26 ca) |
+|---|---|---|
+| Field accuracy | 97,0% | **94,5%** (172/182), trượt cả ngưỡng 95% |
+| Reply trung bình | 1,38 | 1,31 |
+| Critical | 3 | **5** (thêm A25: đoán "6h30" = 06:30; A26: trích tuyến/ngày/giờ từ tin báo quên ví) |
+| Case pass | 83,3% | 76,9% (20/26) |
+
+Cả 2 ca mới đều tái hiện đúng nhóm lỗi E1 và E3, cho thấy chúng là ca regression có giá trị.
+
+**Giới hạn grader đã biết**: regex CF2 gắn cờ nhầm A26 của v1 ("số điện thoại **đã đặt vé**", nói về vé khách đặt trước đó, không phải App báo đã đặt). Kết luận không đổi vì A26 đã là critical do CF1. Regex không phân biệt được chủ ngữ của "đã đặt vé"; nếu lỗi này lặp lại thì chuyển phần CF2 sang Giám khảo hẳn.
+
 ## Quyết định sửa (đầu vào cho bước 5)
 
 Xếp theo mức nghiêm trọng × tác động / công sức:
