@@ -48,6 +48,15 @@ Người soát chéo: một subagent Claude Sonnet 5.5 độc lập. Nó chỉ n
 
 Kết quả: khớp 35/35 ô. Hai điểm mơ hồ đều đã được phản ánh lại vào `1-task.md`.
 
+## Dataset v1.1 (thêm ở bước 5)
+
+| id | Lý do thêm | Ground truth đã soát |
+|---|---|---|
+| A25 | Biến thể của lỗi E1 (A12): "6h30" không kèm buổi | 2026-12-10 là thứ Năm (thứ Năm này tính từ thứ Hai 07/12); `time = MISSING` |
+| A26 | Biến thể của lỗi E3 (A19): tin nhắc tuyến/giờ nhưng là báo quên đồ | 7 × MISSING theo quy tắc ngoài phạm vi |
+
+Không có ca nào bị sửa ground truth sau khi xem kết quả v1/v2.
+
 ## Checklist sẵn sàng
 
 - [x] ≥ 20 ca (24)

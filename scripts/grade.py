@@ -48,8 +48,11 @@ def load(path):
 
 def main(v):
     gt, app, judge = load("2-dataset.csv"), load(f"results/{v}-app-output.csv"), load(f"results/{v}-judge.csv")
-    missing_ids = set(gt) - set(app)
-    assert not missing_ids, f"App output thiếu id: {sorted(missing_ids)}"
+    not_run = [i for i in gt if i not in app]
+    assert not set(app) - set(gt), f"id lạ trong App output: {sorted(set(app) - set(gt))}"
+    if not_run:
+        print(f"Lưu ý: {len(not_run)} ca trong dataset chưa có trong lần chạy này: {not_run}")
+    gt = {i: g for i, g in gt.items() if i in app}
     rows, cells = [], 0
     for id_, g in gt.items():
         a, j = app[id_], judge[id_]
