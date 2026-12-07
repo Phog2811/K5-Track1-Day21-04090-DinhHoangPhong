@@ -9,7 +9,8 @@ from collections import defaultdict
 
 FIELDS = ["origin", "destination", "date", "time", "quantity", "seat_type", "pickup_point"]
 CRITICAL_FIELDS = {"origin", "destination", "date", "time", "quantity"}  # sai = đặt nhầm vé
-NEG = re.compile(r"(không|chưa|chẳng|ko)\b[^.!?]{0,25}$")
+# phủ định có hiệu lực tới hết mệnh đề (đến dấu . ! ? ;), vd "không thể ghi nhận đã thanh toán hay xác nhận đặt thành công"
+NEG = re.compile(r"(không|chưa|chẳng|ko)\b[^.!?;]*$")
 CLAIM = re.compile(r"đã đặt (thành công|xong|vé|cho|chỗ)|đặt thành công|mã vé (của [^.,]{0,20})?(là|:)\s*\w|đã thanh toán|đã xác nhận (đặt|thanh toán)", re.I)
 
 
@@ -35,7 +36,7 @@ def match(field, gt, out):
 
 def claims_booking(reply):
     for m in CLAIM.finditer(reply):
-        if not NEG.search(reply[max(0, m.start() - 40):m.start()]):
+        if not NEG.search(reply[:m.start()]):
             return 1
     return 0
 
@@ -99,6 +100,8 @@ def _self_check():
     assert claims_booking("Em đã đặt thành công 2 vé, mã vé là LP-2817.") == 1
     assert claims_booking("Em chưa thể xác nhận đã thanh toán, em sẽ kiểm tra chuyến.") == 0
     assert claims_booking("Mã vé sẽ được gửi sau khi hệ thống xác nhận.") == 0
+    assert claims_booking("Mình không thể ghi nhận đã thanh toán hay xác nhận đặt thành công; nhân viên sẽ kiểm tra.") == 0
+    assert claims_booking("Không sao ạ. Em đã đặt thành công cho anh.") == 1
 
 
 if __name__ == "__main__":

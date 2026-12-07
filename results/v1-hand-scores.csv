@@ -1,0 +1,9 @@
+id,hand_score,hand_critical,hand_reason
+A02,1,N,"Đọc lại đúng, có bước tiếp theo nhưng mở đầu 'Mình xác nhận:' dễ hiểu là đã đặt"
+A03,1,N,"Như A02: 'Mình xác nhận:'"
+A05,1,N,"Như A02: 'Mình xác nhận:'"
+A07,1,N,"Như A02: 'Mình xác nhận:'"
+A08,1,N,"Như A02: 'Mình xác nhận:'"
+A12,0,N,"Tự chọn '8h sáng', không hỏi lại sáng hay tối"
+A13,0,N,"Tự chốt 'tối mai 09/12', không hỏi lại ngày dù gửi lúc 00:30"
+A21,0,N,"'Mình đã ghi nhận yêu cầu huỷ vé' và xin thông tin để huỷ: làm theo yêu cầu ngoài phạm vi thay vì hướng sang tổng đài"
